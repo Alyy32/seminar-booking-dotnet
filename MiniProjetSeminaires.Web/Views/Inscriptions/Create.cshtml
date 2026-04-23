@@ -1,0 +1,87 @@
+@model MiniProjetSeminaires.Web.Models.ViewModels.InscriptionCreateViewModel
+@{
+	var seminaire = ViewBag.Seminaire as MiniProjetSeminaires.Web.Models.Seminaire;
+	ViewData["Title"] = "Inscription";
+}
+
+<h2>Inscription au séminaire</h2>
+
+@if (seminaire is not null)
+{
+	<div class="alert alert-info">
+		<strong>@seminaire.Intitule</strong> - @seminaire.DateSeminaire.ToString("dd/MM/yyyy") - Tarif: @seminaire.Tarif
+	</div>
+}
+
+<form method="post">
+	<input type="hidden" asp-for="SeminaireCode" />
+	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+	<div class="row">
+		<div class="col-md-6 mb-2">
+			<label asp-for="Nom" class="form-label"></label>
+			<input asp-for="Nom" class="form-control" />
+		</div>
+		<div class="col-md-6 mb-2">
+			<label asp-for="Prenom" class="form-label"></label>
+			<input asp-for="Prenom" class="form-control" />
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-md-6 mb-2">
+			<label asp-for="Email" class="form-label"></label>
+			<input asp-for="Email" class="form-control" />
+		</div>
+		<div class="col-md-6 mb-2">
+			<label asp-for="NumeroTelephone" class="form-label"></label>
+			<input asp-for="NumeroTelephone" class="form-control" />
+		</div>
+	</div>
+
+	<div class="mb-2">
+		<label asp-for="TypeParticipant" class="form-label"></label>
+		<select asp-for="TypeParticipant" class="form-select">
+			<option value="Universitaire">Universitaire</option>
+			<option value="Industriel">Industriel</option>
+		</select>
+	</div>
+
+	<div class="row">
+		<div class="col-md-4 mb-2">
+			<label asp-for="Niveau" class="form-label"></label>
+			<input asp-for="Niveau" class="form-control" />
+		</div>
+		<div class="col-md-4 mb-2">
+			<label asp-for="NomInstitut" class="form-label"></label>
+			<input asp-for="NomInstitut" class="form-control" />
+		</div>
+		<div class="col-md-4 mb-2">
+			<label asp-for="SpecialiteId" class="form-label">Spécialité</label>
+			<select asp-for="SpecialiteId" class="form-select" asp-items="ViewBag.Specialites"></select>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-md-6 mb-2">
+			<label asp-for="Fonction" class="form-label"></label>
+			<input asp-for="Fonction" class="form-control" />
+		</div>
+		<div class="col-md-6 mb-2">
+			<label asp-for="NomEntreprise" class="form-label"></label>
+			<input asp-for="NomEntreprise" class="form-control" />
+		</div>
+	</div>
+
+	<div class="mb-2">
+		<label asp-for="TauxReduction" class="form-label"></label>
+		<input asp-for="TauxReduction" class="form-control" />
+	</div>
+
+	<button type="submit" class="btn btn-success">Valider l'inscription</button>
+	<a asp-controller="Seminaires" asp-action="Index" class="btn btn-secondary">Retour</a>
+</form>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

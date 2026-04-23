@@ -1,0 +1,22 @@
+@model MiniProjetSeminaires.Web.Models.Seminaire
+@{
+	ViewData["Title"] = "Supprimer séminaire";
+}
+
+<h2>Supprimer un séminaire</h2>
+
+<div class="alert alert-warning">
+	Confirmer la suppression du séminaire <strong>@Model.Intitule</strong> ?
+</div>
+
+<dl class="row">
+	<dt class="col-sm-2">Code</dt><dd class="col-sm-10">@Model.Code</dd>
+	<dt class="col-sm-2">Lieu</dt><dd class="col-sm-10">@Model.Lieu</dd>
+	<dt class="col-sm-2">Date</dt><dd class="col-sm-10">@Model.DateSeminaire.ToString("dd/MM/yyyy")</dd>
+</dl>
+
+<form method="post">
+	<input type="hidden" asp-for="Code" />
+	<button type="submit" class="btn btn-danger">Supprimer</button>
+	<a asp-action="AdminList" class="btn btn-secondary">Annuler</a>
+</form>

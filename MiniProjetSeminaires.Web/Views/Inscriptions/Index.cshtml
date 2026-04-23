@@ -1,0 +1,30 @@
+@model IEnumerable<MiniProjetSeminaires.Web.Models.Inscription>
+@{
+	ViewData["Title"] = "Admin - Inscriptions";
+}
+
+<h2>Liste des inscriptions</h2>
+
+<table class="table table-bordered">
+	<thead>
+		<tr>
+			<th>Date</th>
+			<th>Séminaire</th>
+			<th>Participant</th>
+			<th>Email</th>
+			<th>Réduction</th>
+		</tr>
+	</thead>
+	<tbody>
+	@foreach (var i in Model)
+	{
+		<tr>
+			<td>@i.DateInscription.ToString("dd/MM/yyyy HH:mm")</td>
+			<td>@i.Seminaire?.Intitule</td>
+			<td>@i.Participant?.Nom @i.Participant?.Prenom</td>
+			<td>@i.Participant?.Email</td>
+			<td>@i.TauxReduction %</td>
+		</tr>
+	}
+	</tbody>
+</table>

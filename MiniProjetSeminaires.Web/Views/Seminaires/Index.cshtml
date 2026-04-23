@@ -1,0 +1,59 @@
+@model MiniProjetSeminaires.Web.Models.ViewModels.SeminaireSearchViewModel
+@{
+	ViewData["Title"] = "Séminaires";
+}
+
+<h2>Liste des séminaires</h2>
+
+@if (TempData["Success"] is string msg)
+{
+	<div class="alert alert-success">@msg</div>
+}
+
+<form method="get" class="row g-2 mb-3">
+	<div class="col-md-4">
+		<input asp-for="Libelle" class="form-control" placeholder="Recherche par libellé" />
+	</div>
+	<div class="col-md-3">
+		<input asp-for="PrixMax" class="form-control" placeholder="Prix max" />
+	</div>
+	<div class="col-md-3">
+		<input asp-for="DateMin" type="date" class="form-control" />
+	</div>
+	<div class="col-md-2">
+		<button type="submit" class="btn btn-primary w-100">Rechercher</button>
+	</div>
+</form>
+
+<table class="table table-bordered table-striped">
+	<thead>
+		<tr>
+			<th>Code</th>
+			<th>Intitulé</th>
+			<th>Lieu</th>
+			<th>Date</th>
+			<th>Tarif</th>
+			<th>Places</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+	@foreach (var s in Model.Resultats)
+	{
+		<tr>
+			<td>@s.Code</td>
+			<td>@s.Intitule</td>
+			<td>@s.Lieu</td>
+			<td>@s.DateSeminaire.ToString("dd/MM/yyyy")</td>
+			<td>@s.Tarif</td>
+			<td>@s.NombreMaximal</td>
+			<td>
+				@if (User.Identity?.IsAuthenticated == true)
+				{
+					<a class="btn btn-sm btn-success" asp-controller="Inscriptions" asp-action="Create" asp-route-seminaireCode="@s.Code">S'inscrire</a>
+				}
+			</td>
+		</tr>
+	}
+	</tbody>
+</table>

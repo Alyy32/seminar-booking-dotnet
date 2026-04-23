@@ -1,0 +1,40 @@
+@model MiniProjetSeminaires.Web.Models.Seminaire
+@{
+	ViewData["Title"] = "Créer séminaire";
+}
+
+<h2>Créer un séminaire</h2>
+
+<form method="post">
+	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+	<div class="mb-2">
+		<label asp-for="Code" class="form-label"></label>
+		<input asp-for="Code" class="form-control" />
+	</div>
+	<div class="mb-2">
+		<label asp-for="Intitule" class="form-label"></label>
+		<input asp-for="Intitule" class="form-control" />
+	</div>
+	<div class="mb-2">
+		<label asp-for="Lieu" class="form-label"></label>
+		<input asp-for="Lieu" class="form-control" />
+	</div>
+	<div class="mb-2">
+		<label asp-for="DateSeminaire" class="form-label"></label>
+		<input asp-for="DateSeminaire" type="date" class="form-control" />
+	</div>
+	<div class="mb-2">
+		<label asp-for="Tarif" class="form-label"></label>
+		<input asp-for="Tarif" class="form-control" />
+	</div>
+	<div class="mb-2">
+		<label asp-for="NombreMaximal" class="form-label"></label>
+		<input asp-for="NombreMaximal" class="form-control" />
+	</div>
+	<button class="btn btn-success" type="submit">Enregistrer</button>
+	<a asp-action="AdminList" class="btn btn-secondary">Retour</a>
+</form>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

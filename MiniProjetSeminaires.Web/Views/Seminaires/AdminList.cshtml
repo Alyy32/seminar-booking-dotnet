@@ -1,0 +1,41 @@
+@model IEnumerable<MiniProjetSeminaires.Web.Models.Seminaire>
+@{
+	ViewData["Title"] = "Admin - Séminaires";
+}
+
+<h2>Administration des séminaires</h2>
+
+<p>
+	<a class="btn btn-primary" asp-action="Create">Nouveau séminaire</a>
+</p>
+
+<table class="table table-bordered">
+	<thead>
+		<tr>
+			<th>Code</th>
+			<th>Intitulé</th>
+			<th>Lieu</th>
+			<th>Date</th>
+			<th>Tarif</th>
+			<th>Max</th>
+			<th>Actions</th>
+		</tr>
+	</thead>
+	<tbody>
+	@foreach (var s in Model)
+	{
+		<tr>
+			<td>@s.Code</td>
+			<td>@s.Intitule</td>
+			<td>@s.Lieu</td>
+			<td>@s.DateSeminaire.ToString("dd/MM/yyyy")</td>
+			<td>@s.Tarif</td>
+			<td>@s.NombreMaximal</td>
+			<td>
+				<a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@s.Code">Modifier</a>
+				<a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@s.Code">Supprimer</a>
+			</td>
+		</tr>
+	}
+	</tbody>
+</table>
