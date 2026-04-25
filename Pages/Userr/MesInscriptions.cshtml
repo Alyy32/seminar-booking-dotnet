@@ -1,0 +1,55 @@
+﻿@page
+@model Youssef_Cs.Pages.Userr.MesInscriptionsModel
+@{
+    ViewData["Title"] = "Mes Inscriptions";
+}
+
+<div class="container py-5">
+    <h2 class="fw-bold mb-1"><i class="fas fa-bookmark text-primary me-2"></i>Mes Inscriptions</h2>
+    <p class="text-muted mb-4">Liste de tous les séminaires auxquels vous êtes inscrit</p>
+
+    @if (Model.Inscriptions != null && Model.Inscriptions.Any())
+    {
+        <div class="row g-4">
+            @foreach (var i in Model.Inscriptions)
+            {
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <h5 class="fw-bold">@i.Seminaire?.Intitule</h5>
+                                @if (i.TauxReduction > 0)
+                                {
+                                    <span class="badge bg-success">-@i.TauxReduction%</span>
+                                }
+                            </div>
+                            <p class="text-muted small mb-1">
+                                <i class="fas fa-map-marker-alt me-1"></i>@i.Seminaire?.Lieu
+                            </p>
+                            <p class="text-muted small mb-1">
+                                <i class="fas fa-calendar me-1"></i>@i.Seminaire?.DateSeminaire.ToString("dd/MM/yyyy")
+                            </p>
+                            <p class="text-muted small mb-3">
+                                <i class="fas fa-clock me-1"></i>Inscrit le @i.DateInscription.ToString("dd/MM/yyyy")
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-success">@i.Seminaire?.Tarif DT</span>
+                                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">Confirmé</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5 text-muted">
+            <i class="fas fa-bookmark fa-4x mb-3 opacity-50"></i>
+            <h5>Aucune inscription pour l'instant</h5>
+            <a asp-page="/Userr/Seminaires" class="btn btn-primary mt-3">
+                <i class="fas fa-search me-2"></i>Découvrir les séminaires
+            </a>
+        </div>
+    }
+</div>

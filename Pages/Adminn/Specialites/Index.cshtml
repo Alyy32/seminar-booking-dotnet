@@ -1,0 +1,45 @@
+﻿@page
+@model Youssef_Cs.Pages.Adminn.Specialites.IndexModel
+@{
+    ViewData["Title"] = "Spécialités";
+}
+
+<div class="container-fluid py-4 px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="fas fa-tags text-primary me-2"></i>Spécialités</h2>
+            <p class="text-muted mb-0">Gérer les spécialités</p>
+        </div>
+        <a asp-page="Create" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>Nouvelle spécialité
+        </a>
+    </div>
+
+    <div class="row g-3">
+        @foreach (var s in Model.Specialites)
+        {
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4 d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="fw-bold mb-1">@s.Nom</h5>
+                            <span class="badge bg-primary bg-opacity-10 text-primary">@s.Abreviation</span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a asp-page="Edit" asp-route-id="@s.SpecialiteId" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <form method="post" asp-page-handler="Delete">
+                                <input type="hidden" name="id" value="@s.SpecialiteId" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('Supprimer cette spécialité ?')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

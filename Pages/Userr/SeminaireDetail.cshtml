@@ -1,0 +1,90 @@
+﻿@page "{id:int}"
+@model Youssef_Cs.Pages.Userr.SeminaireDetailModel
+@{
+    ViewData["Title"] = "Détail séminaire";
+}
+
+<div class="container py-5">
+    <a asp-page="/Userr/Seminaires" class="btn btn-outline-secondary mb-4">
+        <i class="fas fa-arrow-left me-2"></i>Retour aux séminaires
+    </a>
+
+    <div class="row g-4">
+        <!-- Main Info -->
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm p-4">
+                <h2 class="fw-bold mb-1">@Model.Seminaire?.Intitule</h2>
+                <p class="text-muted mb-4">Code: #@Model.Seminaire?.Code</p>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-circle bg-primary bg-opacity-10 p-2">
+                                <i class="fas fa-map-marker-alt text-primary"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block">Lieu</small>
+                                <strong>@Model.Seminaire?.Lieu</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-circle bg-success bg-opacity-10 p-2">
+                                <i class="fas fa-tag text-success"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block">Tarif</small>
+                                <strong>@Model.Seminaire?.Tarif DT</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-circle bg-warning bg-opacity-10 p-2">
+                                <i class="fas fa-calendar text-warning"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block">Date</small>
+                                <strong>@Model.Seminaire?.DateSeminaire.ToString("dd/MM/yyyy")</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-circle bg-info bg-opacity-10 p-2">
+                                <i class="fas fa-users text-info"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block">Places max</small>
+                                <strong>@Model.Seminaire?.NombreMaximal</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inscription Card -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 text-center">
+                <i class="fas fa-ticket-alt fa-3x text-primary mb-3"></i>
+                <h4 class="fw-bold">S'inscrire</h4>
+                <p class="text-muted small">Rejoignez ce séminaire dès maintenant</p>
+                <div class="alert alert-info small">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Tarif: <strong>@Model.Seminaire?.Tarif DT</strong>
+                </div>
+                <form method="post">
+                    <input type="hidden" name="seminaireCode" value="@Model.Seminaire?.Code" />
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                        <i class="fas fa-check me-2"></i>Confirmer l'inscription
+                    </button>
+                </form>
+                <a asp-page="/Userr/Seminaires" class="btn btn-outline-secondary w-100 mt-2">
+                    Annuler
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

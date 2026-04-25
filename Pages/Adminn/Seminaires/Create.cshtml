@@ -1,0 +1,49 @@
+﻿@page
+@model Youssef_Cs.Pages.Adminn.Seminaires.CreateModel
+@{
+    ViewData["Title"] = "Nouveau Séminaire";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <a asp-page="Index" class="btn btn-outline-secondary mb-4">
+                <i class="fas fa-arrow-left me-2"></i>Retour
+            </a>
+            <div class="card border-0 shadow-sm p-4">
+                <h3 class="fw-bold mb-4"><i class="fas fa-plus text-primary me-2"></i>Nouveau Séminaire</h3>
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Intitulé</label>
+                        <input name="Intitule" class="form-control" placeholder="Ex: Séminaire sur l'IA" />
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Lieu</label>
+                            <input name="Lieu" class="form-control" placeholder="Ex: Tunis" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Tarif (DT)</label>
+                            <input name="Tarif" type="number" class="form-control" placeholder="Ex: 150" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Date</label>
+                            <input name="DateSeminaire" type="date" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Nombre max de places</label>
+                            <input name="NombreMaximal" type="number" class="form-control" placeholder="Ex: 50" />
+                        </div>
+                    </div>
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="fas fa-save me-2"></i>Enregistrer
+                        </button>
+                        <a asp-page="Index" class="btn btn-outline-secondary px-4">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
