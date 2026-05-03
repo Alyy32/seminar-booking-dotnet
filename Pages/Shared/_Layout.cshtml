@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SéminaireApp</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+            :root { --primary: #4f46e5; --primary-dark: #3730a3; }
+            body { background: #f8fafc; font-family: 'Segoe UI', sans-serif; }
+            .navbar { box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+            .navbar-brand { font-weight: 700; font-size: 1.4rem; color: var(--primary) !important; }
+            .btn-primary { background: var(--primary); border-color: var(--primary); }
+            .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+            .nav-link:hover { color: var(--primary) !important; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container">
+            <a class="navbar-brand" asp-page="/Index">
+                <i class="fas fa-chalkboard-teacher me-2"></i>SéminaireApp
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-page="/Admin/Dashboard">
+                                    <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                    <i class="fas fa-cogs me-1"></i>Gestion
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-page="/Admin/Seminaires/Index"><i class="fas fa-calendar me-2"></i>Séminaires</a></li>
+                                    <li><a class="dropdown-item" asp-page="/Admin/Participants/Index"><i class="fas fa-users me-2"></i>Participants</a></li>
+                                    <li><a class="dropdown-item" asp-page="/Admin/Specialites/Index"><i class="fas fa-tags me-2"></i>Spécialités</a></li>
+                                    <li><a class="dropdown-item" asp-page="/Admin/Inscriptions/Index"><i class="fas fa-list me-2"></i>Inscriptions</a></li>
+                                    <li><a class="dropdown-item" asp-page="/Admin/Comptes/Index"><i class="fas fa-user-shield me-2"></i>Comptes</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-page="/User/Seminaires">
+                                    <i class="fas fa-calendar-alt me-1"></i>Séminaires
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-page="/User/MesInscriptions">
+                                    <i class="fas fa-bookmark me-1"></i>Mes Inscriptions
+                                </a>
+                            </li>
+                        }
+                    }
+                </ul>
+                <ul class="navbar-nav">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle me-1"></i>@User.Identity.Name
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <form method="post" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/">
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item me-2">
+                            <a class="btn btn-primary text-white px-3" asp-area="Identity" asp-page="/Account/Login">
+                                <i class="fas fa-sign-in-alt me-1"></i>Connexion
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-outline-primary px-3" asp-area="Identity" asp-page="/Account/Register">
+                                <i class="fas fa-user-plus me-1"></i>Inscription
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="bg-white border-top mt-5 py-4">
+        <div class="container text-center text-muted">
+            <small><i class="fas fa-chalkboard-teacher me-1"></i>SéminaireApp &copy; 2025</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

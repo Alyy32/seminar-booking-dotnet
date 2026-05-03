@@ -1,0 +1,49 @@
+﻿@page "{id:int}"
+@model Youssef_Cs.Pages.Adminn.Seminaires.EditModel
+@{
+    ViewData["Title"] = "Modifier Séminaire";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <a asp-page="Index" class="btn btn-outline-secondary mb-4">
+                <i class="fas fa-arrow-left me-2"></i>Retour
+            </a>
+            <div class="card border-0 shadow-sm p-4">
+                <h3 class="fw-bold mb-4"><i class="fas fa-edit text-primary me-2"></i>Modifier Séminaire</h3>
+                <form method="post">
+                    <input type="hidden" name="Code" value="@ViewData["Code"]" />
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Intitulé</label>
+                        <input name="Intitule" class="form-control" value="@ViewData["Intitule"]" />
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Lieu</label>
+                            <input name="Lieu" class="form-control" value="@ViewData["Lieu"]" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Tarif (DT)</label>
+                            <input name="Tarif" type="number" class="form-control" value="@ViewData["Tarif"]" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Date</label>
+                            <input name="DateSeminaire" type="date" class="form-control" value="@ViewData["DateSeminaire"]" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Nombre max</label>
+                            <input name="NombreMaximal" type="number" class="form-control" value="@ViewData["NombreMaximal"]" />
+                        </div>
+                    </div>
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="fas fa-save me-2"></i>Enregistrer
+                        </button>
+                        <a asp-page="Index" class="btn btn-outline-secondary px-4">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
