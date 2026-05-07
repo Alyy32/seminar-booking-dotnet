@@ -17,7 +17,7 @@
                     </div>
                     <div>
                         <div class="text-muted small">Séminaires</div>
-                        <div class="fw-bold fs-3">@Model.TotalSeminaires</div>
+                        <div class="fw-bold fs-3">@Model.Stats.NombreSeminaires</div>
                     </div>
                 </div>
             </div>
@@ -30,7 +30,7 @@
                     </div>
                     <div>
                         <div class="text-muted small">Participants</div>
-                        <div class="fw-bold fs-3">@Model.TotalParticipants</div>
+                        <div class="fw-bold fs-3">@Model.Stats.NombreParticipants</div>
                     </div>
                 </div>
             </div>
@@ -43,7 +43,7 @@
                     </div>
                     <div>
                         <div class="text-muted small">Inscriptions</div>
-                        <div class="fw-bold fs-3">@Model.TotalInscriptions</div>
+                        <div class="fw-bold fs-3">@Model.Stats.NombreInscriptions</div>
                     </div>
                 </div>
             </div>
@@ -83,29 +83,29 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         new Chart(document.getElementById('inscriptionsChart'), {
-        type: 'bar',
-        data: {
-        labels: ['Séminaire 1', 'Séminaire 2', 'Séminaire 3'],
-        datasets: [{
-        label: 'Inscriptions',
-        data: [12, 8, 15],
-        backgroundColor: 'rgba(79,70,229,0.7)',
-        borderRadius: 6
-        }]
-        },
-        options: { responsive: true, plugins: { legend: { display: false } } }
+            type: 'bar',
+            data: {
+                labels: ['À venir'],
+                datasets: [{
+                    label: 'Inscriptions',
+                    data: [@Model.Stats.NombreInscriptions],
+                    backgroundColor: 'rgba(79,70,229,0.7)',
+                    borderRadius: 6
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { display: false } } }
         });
 
         new Chart(document.getElementById('participantsChart'), {
-        type: 'doughnut',
-        data: {
-        labels: ['Universitaires', 'Industriels'],
-        datasets: [{
-        data: [@Model.TotalUniversitaires, @Model.TotalIndustriels],
-        backgroundColor: ['rgba(79,70,229,0.8)', 'rgba(124,58,237,0.8)']
-        }]
-        },
-        options: { responsive: true }
+            type: 'doughnut',
+            data: {
+                labels: ['Universitaires', 'Industriels'],
+                datasets: [{
+                    data: [@Model.TotalUniversitaires, @Model.TotalIndustriels],
+                    backgroundColor: ['rgba(79,70,229,0.8)', 'rgba(124,58,237,0.8)']
+                }]
+            },
+            options: { responsive: true }
         });
     </script>
 }

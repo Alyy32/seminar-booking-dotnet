@@ -1,8 +1,28 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Accueil";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero-card mb-5">
+    <div class="row align-items-center">
+        <div class="col-lg-7">
+            <h1 class="display-5 fw-bold section-title mb-3">Gérez vos séminaires avec élégance</h1>
+            <p class="text-muted fs-5 mb-4">
+                Centralisez vos inscriptions, suivez vos séminaires et pilotez vos statistiques en temps réel.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="Seminaires" asp-action="Index" class="btn btn-primary btn-lg">Voir les séminaires</a>
+                <a asp-controller="Home" asp-action="Privacy" class="btn btn-outline-secondary btn-lg">En savoir plus</a>
+            </div>
+        </div>
+        <div class="col-lg-5 mt-4 mt-lg-0">
+            <div class="page-shell">
+                <h5 class="fw-semibold mb-3">Vue d’ensemble</h5>
+                <ul class="list-unstyled text-muted mb-0">
+                    <li class="mb-2">• Gestion centralisée des séminaires</li>
+                    <li class="mb-2">• Inscriptions rapides et sûres</li>
+                    <li class="mb-2">• Statistiques et pilotage admin</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

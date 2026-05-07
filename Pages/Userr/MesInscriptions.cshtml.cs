@@ -1,14 +1,22 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using MiniProjetSeminaires.Web.Data;
+using MiniProjetSeminaires.Web.Models;
 
 namespace Youssef_Cs.Pages.Userr
 {
-    public class MesInscriptionsModel : PageModel
+    public class MesInscriptionsModel(ApplicationDbContext context) : PageModel
     {
-        public List<dynamic> Inscriptions { get; set; } = new List<dynamic>();
+        public List<Inscription> Inscriptions { get; set; } = new();
 
-        public void OnGet()
+        public async Task OnGetAsync()
         {
-            // Backend will fill this later
+            Inscriptions = await context.Inscriptions
+                .AsNoTracking()
+                .Include(i => i.Seminaire)
+                .Include(i => i.Participant)
+                .OrderByDescending(i => i.DateInscription)
+                .ToListAsync();
         }
     }
 }

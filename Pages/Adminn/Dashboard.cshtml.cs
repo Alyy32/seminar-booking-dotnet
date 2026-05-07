@@ -1,16 +1,24 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using MiniProjetSeminaires.Web.Data;
+using MiniProjetSeminaires.Web.Models.ViewModels;
+using MiniProjetSeminaires.Web.Services;
 
 namespace Youssef_Cs.Pages.Adminn
 {
-    public class DashboardModel : PageModel
+    public class DashboardModel(IStatsService statsService, ApplicationDbContext context) : PageModel
     {
-        public int TotalSeminaires { get; set; } = 0;
-        public int TotalParticipants { get; set; } = 0;
-        public int TotalInscriptions { get; set; } = 0;
-        public int TotalComptes { get; set; } = 0;
-        public int TotalUniversitaires { get; set; } = 0;
-        public int TotalIndustriels { get; set; } = 0;
+        public StatsViewModel Stats { get; set; } = new();
+        public int TotalComptes { get; set; }
+        public int TotalUniversitaires { get; set; }
+        public int TotalIndustriels { get; set; }
 
-        public void OnGet() { }
+        public async Task OnGetAsync()
+        {
+            Stats = await statsService.GetStatsAsync();
+            TotalComptes = await context.Users.CountAsync();
+            TotalUniversitaires = await context.Universitaires.CountAsync();
+            TotalIndustriels = await context.Industriels.CountAsync();
+        }
     }
 }

@@ -3,13 +3,15 @@
 	ViewData["Title"] = "Admin - Séminaires";
 }
 
-<h2>Administration des séminaires</h2>
-
-<p>
+<div class="mb-4 d-flex flex-wrap align-items-center justify-content-between">
+	<div>
+		<h2 class="section-title">Administration des séminaires</h2>
+		<p class="text-muted">Gérez la liste et les détails des séminaires.</p>
+	</div>
 	<a class="btn btn-primary" asp-action="Create">Nouveau séminaire</a>
-</p>
+</div>
 
-<table class="table table-bordered">
+<table class="table table-bordered table-striped align-middle">
 	<thead>
 		<tr>
 			<th>Code</th>

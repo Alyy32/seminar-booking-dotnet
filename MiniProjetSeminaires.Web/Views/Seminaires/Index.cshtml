@@ -3,29 +3,35 @@
 	ViewData["Title"] = "Séminaires";
 }
 
-<h2>Liste des séminaires</h2>
+<div class="mb-4">
+	<h2 class="fw-bold">Liste des séminaires</h2>
+	<p class="text-muted">Découvrez les prochains séminaires et inscrivez-vous en quelques clics.</p>
+</div>
 
 @if (TempData["Success"] is string msg)
 {
 	<div class="alert alert-success">@msg</div>
 }
 
-<form method="get" class="row g-2 mb-3">
+<form method="get" class="row g-3 mb-4">
 	<div class="col-md-4">
+		<label class="form-label text-muted">Libellé</label>
 		<input asp-for="Libelle" class="form-control" placeholder="Recherche par libellé" />
 	</div>
 	<div class="col-md-3">
+		<label class="form-label text-muted">Prix maximum</label>
 		<input asp-for="PrixMax" class="form-control" placeholder="Prix max" />
 	</div>
 	<div class="col-md-3">
+		<label class="form-label text-muted">Date minimum</label>
 		<input asp-for="DateMin" type="date" class="form-control" />
 	</div>
-	<div class="col-md-2">
+	<div class="col-md-2 d-flex align-items-end">
 		<button type="submit" class="btn btn-primary w-100">Rechercher</button>
 	</div>
 </form>
 
-<table class="table table-bordered table-striped">
+<table class="table table-bordered table-striped align-middle">
 	<thead>
 		<tr>
 			<th>Code</th>

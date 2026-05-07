@@ -109,13 +109,21 @@ namespace Youssef_Cs.Areas.Identity.Pages.Account
 
             if (ModelState.IsValid)
             {
-                // TEMPORARY: Static login for development/visualization
-                // Accept any email/password combination
-                _logger.LogInformation("User logged in (static mode).");
-                return LocalRedirect(returnUrl);
+                var result = await _signInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: false);
+                if (result.Succeeded)
+                {
+                    _logger.LogInformation("User logged in via Identity backend.");
+                    return LocalRedirect(returnUrl);
+                }
+
+                if (result.IsLockedOut)
+                {
+                    return RedirectToPage("./Lockout");
+                }
+
+                ModelState.AddModelError(string.Empty, "Tentative de connexion invalide.");
             }
 
-            // If we got this far, something failed, redisplay form
             return Page();
         }
     }

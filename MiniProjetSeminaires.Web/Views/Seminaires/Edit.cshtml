@@ -3,9 +3,12 @@
 	ViewData["Title"] = "Modifier séminaire";
 }
 
-<h2>Modifier un séminaire</h2>
+<div class="mb-4">
+	<h2 class="section-title">Modifier un séminaire</h2>
+	<p class="text-muted">Ajustez les informations du séminaire sélectionné.</p>
+</div>
 
-<form method="post">
+<form method="post" class="form-section">
 	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 	<div class="mb-2">
 		<label asp-for="Code" class="form-label"></label>
@@ -31,8 +34,10 @@
 		<label asp-for="NombreMaximal" class="form-label"></label>
 		<input asp-for="NombreMaximal" class="form-control" />
 	</div>
-	<button class="btn btn-primary" type="submit">Mettre à jour</button>
-	<a asp-action="AdminList" class="btn btn-secondary">Retour</a>
+	<div class="mt-3 d-flex flex-wrap gap-2">
+		<button class="btn btn-primary" type="submit">Mettre à jour</button>
+		<a asp-action="AdminList" class="btn btn-outline-secondary">Retour</a>
+	</div>
 </form>
 
 @section Scripts {

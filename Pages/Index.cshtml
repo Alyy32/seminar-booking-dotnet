@@ -5,23 +5,23 @@
 }
 
 <!-- Hero Section -->
-<section style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); min-height: 80vh;" class="d-flex align-items-center">
-    <div class="container text-center text-white py-5">
-        <i class="fas fa-chalkboard-teacher fa-4x mb-4 opacity-75"></i>
+<section class="hero-card d-flex align-items-center" style="min-height: 70vh;">
+    <div class="container text-center py-5">
+        <i class="fas fa-chalkboard-teacher fa-4x mb-4 opacity-75 text-primary"></i>
         <h1 class="display-4 fw-bold mb-3">Gérez vos Séminaires en Ligne</h1>
-        <p class="lead mb-4 opacity-75">Découvrez, inscrivez-vous et participez aux meilleurs séminaires professionnels</p>
+        <p class="lead mb-4 text-muted">Découvrez, inscrivez-vous et participez aux meilleurs séminaires professionnels</p>
         @if (!User.Identity.IsAuthenticated)
         {
-            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-light btn-lg me-3 px-4">
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-primary btn-lg me-3 px-4">
                 <i class="fas fa-user-plus me-2"></i>S'inscrire gratuitement
             </a>
-            <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-light btn-lg px-4">
+            <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-secondary btn-lg px-4">
                 <i class="fas fa-sign-in-alt me-2"></i>Se connecter
             </a>
         }
         else
         {
-            <a asp-page="/User/Seminaires" class="btn btn-light btn-lg px-4">
+            <a asp-page="/Userr/Seminaires" class="btn btn-primary btn-lg px-4">
                 <i class="fas fa-search me-2"></i>Voir les séminaires
             </a>
         }

@@ -1,19 +1,24 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using MiniProjetSeminaires.Web.Data;
+using MiniProjetSeminaires.Web.Models;
 
 namespace Youssef_Cs.Pages.Userr
 {
-    public class SeminaireDetailModel : PageModel
+    public class SeminaireDetailModel(ApplicationDbContext context) : PageModel
     {
-        public dynamic? Seminaire { get; set; }
+        public Seminaire? Seminaire { get; set; }
 
-        public void OnGet(int id)
+        public async Task<IActionResult> OnGetAsync(int id)
         {
-            // Backend will fill this later
+            Seminaire = await context.Seminaires.AsNoTracking().FirstOrDefaultAsync(s => s.Code == id);
+            return Seminaire is null ? NotFound() : Page();
         }
 
-        public void OnPost(int seminaireCode)
+        public IActionResult OnPost(int seminaireCode)
         {
-            // Backend will handle inscription later
+            return RedirectToPage("/Userr/SeminaireDetail", new { id = seminaireCode });
         }
     }
 }

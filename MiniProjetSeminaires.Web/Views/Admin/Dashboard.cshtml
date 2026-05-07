@@ -3,42 +3,45 @@
 	ViewData["Title"] = "Dashboard Admin";
 }
 
-<h2>Statistiques de l'application</h2>
+<div class="mb-4">
+	<h2 class="section-title">Statistiques de l'application</h2>
+	<p class="text-muted">Suivi en temps réel des indicateurs clés.</p>
+</div>
 
 <div class="row g-3">
 	<div class="col-md-4">
-		<div class="card p-3">
-			<h6>Nombre de séminaires</h6>
-			<strong>@Model.NombreSeminaires</strong>
+		<div class="stats-card">
+			<h6 class="text-muted">Nombre de séminaires</h6>
+			<strong class="fs-4">@Model.NombreSeminaires</strong>
 		</div>
 	</div>
 	<div class="col-md-4">
-		<div class="card p-3">
-			<h6>Nombre de participants</h6>
-			<strong>@Model.NombreParticipants</strong>
+		<div class="stats-card">
+			<h6 class="text-muted">Nombre de participants</h6>
+			<strong class="fs-4">@Model.NombreParticipants</strong>
 		</div>
 	</div>
 	<div class="col-md-4">
-		<div class="card p-3">
-			<h6>Nombre d'inscriptions</h6>
-			<strong>@Model.NombreInscriptions</strong>
+		<div class="stats-card">
+			<h6 class="text-muted">Nombre d'inscriptions</h6>
+			<strong class="fs-4">@Model.NombreInscriptions</strong>
 		</div>
 	</div>
 	<div class="col-md-6">
-		<div class="card p-3">
-			<h6>Chiffre d'affaires brut</h6>
-			<strong>@Model.ChiffreAffairesBrut</strong>
+		<div class="stats-card">
+			<h6 class="text-muted">Chiffre d'affaires brut</h6>
+			<strong class="fs-4">@Model.ChiffreAffairesBrut</strong>
 		</div>
 	</div>
 	<div class="col-md-6">
-		<div class="card p-3">
-			<h6>Chiffre d'affaires net</h6>
-			<strong>@Model.ChiffreAffairesNet</strong>
+		<div class="stats-card">
+			<h6 class="text-muted">Chiffre d'affaires net</h6>
+			<strong class="fs-4">@Model.ChiffreAffairesNet</strong>
 		</div>
 	</div>
 </div>
 
-<div class="mt-3">
+<div class="mt-4 d-flex flex-wrap gap-2">
 	<a class="btn btn-primary" asp-controller="Seminaires" asp-action="AdminList">Gérer les séminaires</a>
-	<a class="btn btn-outline-primary" asp-controller="Inscriptions" asp-action="Index">Voir les inscriptions</a>
+	<a class="btn btn-outline-secondary" asp-controller="Inscriptions" asp-action="Index">Voir les inscriptions</a>
 </div>

@@ -3,7 +3,10 @@
 	ViewData["Title"] = "Supprimer séminaire";
 }
 
-<h2>Supprimer un séminaire</h2>
+<div class="mb-4">
+	<h2 class="section-title">Supprimer un séminaire</h2>
+	<p class="text-muted">Confirmez la suppression de ce séminaire.</p>
+</div>
 
 <div class="alert alert-warning">
 	Confirmer la suppression du séminaire <strong>@Model.Intitule</strong> ?
@@ -15,8 +18,10 @@
 	<dt class="col-sm-2">Date</dt><dd class="col-sm-10">@Model.DateSeminaire.ToString("dd/MM/yyyy")</dd>
 </dl>
 
-<form method="post">
+<form method="post" class="form-section">
 	<input type="hidden" asp-for="Code" />
-	<button type="submit" class="btn btn-danger">Supprimer</button>
-	<a asp-action="AdminList" class="btn btn-secondary">Annuler</a>
+	<div class="d-flex flex-wrap gap-2">
+		<button type="submit" class="btn btn-danger">Supprimer</button>
+		<a asp-action="AdminList" class="btn btn-outline-secondary">Annuler</a>
+	</div>
 </form>
