@@ -222,6 +222,12 @@ namespace MiniProjetSeminaires.Web.Data.Migrations
                     b.Property<DateTime>("DateInscription")
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime?>("DatePaiement")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("EstPayee")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("ParticipantId")
                         .HasColumnType("INTEGER");
 

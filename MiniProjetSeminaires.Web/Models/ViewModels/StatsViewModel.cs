@@ -7,4 +7,6 @@ public class StatsViewModel
     public int NombreInscriptions { get; set; }
     public double ChiffreAffairesBrut { get; set; }
     public double ChiffreAffairesNet { get; set; }
+    public int NombrePaiementsConfirmes { get; set; }
+    public double MontantEncaisse { get; set; }
 }

@@ -48,8 +48,8 @@ public class InscriptionsController(IInscriptionService inscriptionService, Appl
             return View(model);
         }
 
-        var ok = await inscriptionService.AddAsync(model);
-        if (!ok)
+        var inscription = await inscriptionService.AddAsync(model);
+        if (inscription is null)
         {
             ModelState.AddModelError(string.Empty, "Inscription impossible: séminaire complet ou données invalides.");
             ViewBag.Seminaire = seminaire;
@@ -57,7 +57,38 @@ public class InscriptionsController(IInscriptionService inscriptionService, Appl
             return View(model);
         }
 
-        TempData["Success"] = "Inscription enregistrée avec succès.";
+        return RedirectToAction(nameof(Payer), new { id = inscription.Id });
+    }
+
+    public async Task<IActionResult> Payer(int id)
+    {
+        var inscription = await inscriptionService.GetByIdAsync(id);
+        if (inscription is null)
+        {
+            return NotFound();
+        }
+
+        return View(inscription);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Payer(int id, IFormCollection _)
+    {
+        var inscription = await inscriptionService.GetByIdAsync(id);
+        if (inscription is null)
+        {
+            return NotFound();
+        }
+
+        var ok = await inscriptionService.ConfirmPaymentAsync(id);
+        if (!ok)
+        {
+            ModelState.AddModelError(string.Empty, "Le paiement n'a pas pu être enregistré.");
+            return View(inscription);
+        }
+
+        TempData["Success"] = "Paiement confirmé avec succès.";
         return RedirectToAction("Index", "Seminaires");
     }
 }

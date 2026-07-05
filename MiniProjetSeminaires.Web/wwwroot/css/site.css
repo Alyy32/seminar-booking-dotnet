@@ -55,6 +55,15 @@ a,
   background-color: var(--app-nav-bg) !important;
   border-bottom: 1px solid var(--app-border) !important;
   backdrop-filter: blur(16px);
+  overflow: visible;
+}
+
+.navbar-collapse {
+  overflow: visible;
+}
+
+.dropdown-menu {
+  z-index: 1050;
 }
 
 .app-navbar {

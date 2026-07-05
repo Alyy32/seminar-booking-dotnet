@@ -13,6 +13,7 @@ namespace Youssef_Cs.Pages.Userr
         {
             Inscriptions = await context.Inscriptions
                 .AsNoTracking()
+                .Where(i => i.Participant != null && i.Participant.Email == User.Identity!.Name)
                 .Include(i => i.Seminaire)
                 .Include(i => i.Participant)
                 .OrderByDescending(i => i.DateInscription)

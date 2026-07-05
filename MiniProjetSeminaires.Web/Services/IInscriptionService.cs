@@ -6,5 +6,7 @@ namespace MiniProjetSeminaires.Web.Services;
 public interface IInscriptionService
 {
     Task<List<Inscription>> GetAllAsync();
-    Task<bool> AddAsync(InscriptionCreateViewModel model);
+    Task<Inscription?> GetByIdAsync(int id);
+    Task<Inscription?> AddAsync(InscriptionCreateViewModel model);
+    Task<bool> ConfirmPaymentAsync(int id);
 }

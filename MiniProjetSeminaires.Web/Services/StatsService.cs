@@ -14,6 +14,8 @@ public class StatsService(ApplicationDbContext db) : IStatsService
 
         var brut = inscriptions.Sum(i => i.Seminaire?.Tarif ?? 0);
         var net = inscriptions.Sum(i => (i.Seminaire?.Tarif ?? 0) * (1 - (i.TauxReduction / 100.0)));
+        var paiementsConfirmees = inscriptions.Where(i => i.EstPayee).ToList();
+        var montantEncaisse = paiementsConfirmees.Sum(i => (i.Seminaire?.Tarif ?? 0) * (1 - (i.TauxReduction / 100.0)));
 
         return new StatsViewModel
         {
@@ -21,7 +23,9 @@ public class StatsService(ApplicationDbContext db) : IStatsService
             NombreParticipants = await db.Participants.CountAsync(),
             NombreInscriptions = inscriptions.Count,
             ChiffreAffairesBrut = brut,
-            ChiffreAffairesNet = net
+            ChiffreAffairesNet = net,
+            NombrePaiementsConfirmes = paiementsConfirmees.Count,
+            MontantEncaisse = montantEncaisse
         };
     }
 }

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using MiniProjetSeminaires.Web.Data;
@@ -25,6 +26,27 @@ namespace Youssef_Cs.Pages.Adminn.Participants
                 .OrderBy(p => p.Nom)
                 .ThenBy(p => p.Prenom)
                 .ToList();
+        }
+
+        public async Task<IActionResult> OnPostDeleteAsync(int id)
+        {
+            var participant = await context.Participants
+                .Include(p => p.Inscriptions)
+                .FirstOrDefaultAsync(p => p.Id == id);
+
+            if (participant is null)
+            {
+                return RedirectToPage();
+            }
+
+            if (participant.Inscriptions.Any())
+            {
+                context.Inscriptions.RemoveRange(participant.Inscriptions);
+            }
+
+            context.Participants.Remove(participant);
+            await context.SaveChangesAsync();
+            return RedirectToPage();
         }
     }
 }

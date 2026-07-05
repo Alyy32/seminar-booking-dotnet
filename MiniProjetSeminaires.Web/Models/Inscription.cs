@@ -15,6 +15,10 @@ public class Inscription
     [Range(0, 100)]
     public double TauxReduction { get; set; }
 
+    public bool EstPayee { get; set; }
+
+    public DateTime? DatePaiement { get; set; }
+
     public Seminaire? Seminaire { get; set; }
 
     public Participant? Participant { get; set; }

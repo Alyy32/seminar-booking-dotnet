@@ -16,9 +16,6 @@ namespace Youssef_Cs.Pages.Userr
             return Seminaire is null ? NotFound() : Page();
         }
 
-        public IActionResult OnPost(int seminaireCode)
-        {
-            return RedirectToPage("/Userr/SeminaireDetail", new { id = seminaireCode });
-        }
+
     }
 }

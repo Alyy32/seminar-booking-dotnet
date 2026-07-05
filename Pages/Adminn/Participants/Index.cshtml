@@ -58,9 +58,11 @@
                                     }
                                 </td>
                                 <td class="text-center">
-                                    <a asp-page="Detail" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">
-                                        <i class="fas fa-eye"></i>
-                                    </a>
+                                    <form method="post" asp-page-handler="Delete" asp-route-id="@p.Id" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Supprimer ce participant ?');">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
                         }

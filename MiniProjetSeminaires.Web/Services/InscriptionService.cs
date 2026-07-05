@@ -16,7 +16,15 @@ public class InscriptionService(ApplicationDbContext db) : IInscriptionService
             .ToListAsync();
     }
 
-    public async Task<bool> AddAsync(InscriptionCreateViewModel model)
+    public async Task<Inscription?> GetByIdAsync(int id)
+    {
+        return await db.Inscriptions
+            .Include(i => i.Seminaire)
+            .Include(i => i.Participant)
+            .FirstOrDefaultAsync(i => i.Id == id);
+    }
+
+    public async Task<Inscription?> AddAsync(InscriptionCreateViewModel model)
     {
         var seminaire = await db.Seminaires
             .Include(s => s.Inscriptions)
@@ -24,13 +32,13 @@ public class InscriptionService(ApplicationDbContext db) : IInscriptionService
 
         if (seminaire is null)
         {
-            return false;
+            return null;
         }
 
         var inscrits = seminaire.Inscriptions.Count;
         if (inscrits >= seminaire.NombreMaximal)
         {
-            return false;
+            return null;
         }
 
         Participant participant;
@@ -69,11 +77,33 @@ public class InscriptionService(ApplicationDbContext db) : IInscriptionService
             ParticipantId = participant.Id,
             SeminaireCode = model.SeminaireCode,
             TauxReduction = model.TauxReduction,
-            DateInscription = DateTime.UtcNow
+            DateInscription = DateTime.UtcNow,
+            EstPayee = false,
+            DatePaiement = null,
+            Seminaire = seminaire,
+            Participant = participant
         };
 
         db.Inscriptions.Add(inscription);
         await db.SaveChangesAsync();
+        return inscription;
+    }
+
+    public async Task<bool> ConfirmPaymentAsync(int id)
+    {
+        var inscription = await db.Inscriptions.FirstOrDefaultAsync(i => i.Id == id);
+        if (inscription is null)
+        {
+            return false;
+        }
+
+        if (!inscription.EstPayee)
+        {
+            inscription.EstPayee = true;
+            inscription.DatePaiement = DateTime.UtcNow;
+            await db.SaveChangesAsync();
+        }
+
         return true;
     }
 }
