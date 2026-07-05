@@ -1,37 +1,6 @@
-# Seminar Booking Platform (.NET)
+# Seminar Booking Platform
 
-An ASP.NET Core web application for managing seminars, registrations, and simple payment tracking.
+This is a .NET web application for managing seminars.
 
-## Features
-
-- Browse and search seminars by title, price, and date.
-- Register as a university or industry participant.
-- Track seminar capacity and registration details.
-- Admin dashboard for managing seminars and viewing statistics.
-- Payment status tracking for registrations.
-
-## Tech Stack
-
-- .NET / ASP.NET Core
-- Entity Framework Core
-- SQLite
-- Razor Pages / MVC
-
-## Demo Credentials
-
-The application seeds an admin account on first run:
-
-- Email: `admin@seminaires.local`
-- Password: `Admin123!`
-
-## Getting Started
-
-1. Open the solution in Visual Studio or VS Code.
-2. Restore packages.
-3. Run the web project.
-4. The database is seeded automatically on startup.
-
-## Notes
-
-- The project uses a local SQLite database.
-- Registration and payment flows are currently simulated for school/demo use.
+Users can browse seminars, register for them, and follow their participation.
+Administrators can manage seminars and view registration details.
